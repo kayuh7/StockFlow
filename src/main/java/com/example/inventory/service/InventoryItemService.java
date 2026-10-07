@@ -1,0 +1,59 @@
+package com.example.inventory.service;
+
+import com.example.inventory.model.InventoryItem;
+import com.example.inventory.model.InventoryItemNotFoundException;
+import com.example.inventory.repository.InventoryItemRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class InventoryItemService {
+    private InventoryItemRepository inventoryItemRepository;
+
+    public InventoryItemService(InventoryItemRepository inventoryItemRepository){
+        this.inventoryItemRepository = inventoryItemRepository;
+    }
+
+    public List<InventoryItem> getAllItems(){
+        return inventoryItemRepository.findAll();
+    }
+
+    public InventoryItem getItemById(Long id){
+        Optional<InventoryItem> foundItem = inventoryItemRepository.findById(id);
+        if (foundItem.isPresent()){
+            return foundItem.get();
+        } else {
+            throw new InventoryItemNotFoundException("Item not found");
+        }
+    }
+
+    public InventoryItem saveItem(InventoryItem item){
+        return inventoryItemRepository.save(item);
+    }
+
+    public void deleteItem(Long id){
+        if (inventoryItemRepository.findById(id).isPresent()) {
+            inventoryItemRepository.deleteById(id);
+        } else {
+            throw new InventoryItemNotFoundException("Item not found");
+        }
+    }
+
+    public InventoryItem updateItem(Long id, InventoryItem item){
+        Optional<InventoryItem> foundItem = inventoryItemRepository.findById(id);
+        if (foundItem.isPresent()){
+            InventoryItem existingItem = foundItem.get();
+            existingItem.setName(item.getName());
+            existingItem.setQuantity(item.getQuantity());
+            existingItem.setCost(item.getCost());
+            existingItem.setCategory(item.getCategory());
+            existingItem.setDescription(item.getDescription());
+            existingItem.setReorderLevel(item.getReorderLevel());
+            return saveItem(existingItem);
+        } else {
+            throw new InventoryItemNotFoundException("Item not found");
+        }
+    }
+}
