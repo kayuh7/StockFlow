@@ -51,4 +51,11 @@ public class InventoryItemController {
         inventoryItemService.updateItem(id, inventoryItem);
         return "redirect:/inventory";
     }
+
+    @PostMapping("/inventory/delete/{id}")
+    public String deleteITem(@PathVariable Long id){
+        inventoryItemService.deleteItem(id);
+        return "redirect:/inventory";
+
+    }
 }

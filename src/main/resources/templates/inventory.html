@@ -23,6 +23,10 @@
             <td th:text="${item.reorderLevel}"></td>
             <td>
                 <a th:href="@{/inventory/edit/{id}(id=${item.id})}">Edit</a>
+                <form method="post"
+                      th:action="@{/inventory/delete/{id}(id=${item.id})}">
+                    <button type="submit">Delete</button>
+                </form>
             </td>
         </tr>
     </table>
