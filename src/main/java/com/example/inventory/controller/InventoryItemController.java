@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
@@ -35,6 +36,19 @@ public class InventoryItemController {
     @PostMapping("/inventory/add")
     public String saveItem(@ModelAttribute("inventoryItem") InventoryItem inventoryItem){
         inventoryItemService.saveItem(inventoryItem);
+        return "redirect:/inventory";
+    }
+
+    @GetMapping("/inventory/edit/{id}")
+    public String showEditItemForm(@PathVariable Long id, Model model) {
+        InventoryItem inventoryItem = inventoryItemService.getItemById(id);
+        model.addAttribute("inventoryItem", inventoryItem);
+        return "edit";
+    }
+
+    @PostMapping("/inventory/edit/{id}")
+    public String editItem(@PathVariable Long id, @ModelAttribute("inventoryItem") InventoryItem inventoryItem){
+        inventoryItemService.updateItem(id, inventoryItem);
         return "redirect:/inventory";
     }
 }

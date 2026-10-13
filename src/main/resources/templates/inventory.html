@@ -21,7 +21,9 @@
             <td th:text="${item.quantity}"></td>
             <td th:text="${item.cost}"></td>
             <td th:text="${item.reorderLevel}"></td>
-            <td></td>
+            <td>
+                <a th:href="@{/inventory/edit/{id}(id=${item.id})}">Edit</a>
+            </td>
         </tr>
     </table>
 </body>
