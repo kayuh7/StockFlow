@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory</title>
+</head>
+<body>
+    <h1>Inventory</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Cost</th>
+            <th>Reorder Level</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="item : ${inventoryItems}">
+            <td th:text="${item.name}"></td>
+            <td th:text="${item.category}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.cost}"></td>
+            <td th:text="${item.reorderLevel}"></td>
+            <td></td>
+        </tr>
+    </table>
+</body>
+</html>
