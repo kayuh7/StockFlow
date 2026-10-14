@@ -56,4 +56,8 @@ public class InventoryItemService {
             throw new InventoryItemNotFoundException("Item not found");
         }
     }
+
+    public List<InventoryItem> searchItems(String searchTerm) {
+        return inventoryItemRepository.findByNameContainingIgnoreCase(searchTerm);
+    }
 }

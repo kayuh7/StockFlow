@@ -6,6 +6,10 @@
 </head>
 <body>
     <h1>Inventory</h1>
+    <form method="get" th:action="@{/inventory}">
+        <input type="search" name="searchTerm" placeholder="Search inventory" aria-label="Search inventory">
+        <button type="submit">Search</button>
+    </form>
     <table>
         <tr>
             <th>Name</th>

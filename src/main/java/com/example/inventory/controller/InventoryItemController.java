@@ -6,10 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,9 +19,14 @@ public class InventoryItemController {
     }
 
     @GetMapping("/inventory")
-    public String listInventory(Model model){
-        List<InventoryItem> inventoryList = inventoryItemService.getAllItems();
-        model.addAttribute("inventoryItems", inventoryList);
+    public String listInventory(@RequestParam(required = false) String searchTerm, Model model){
+        if (searchTerm != null && !searchTerm.isBlank()){
+            List<InventoryItem> foundItems = inventoryItemService.searchItems(searchTerm);
+            model.addAttribute("inventoryItems", foundItems);
+        } else {
+            List<InventoryItem> inventoryList = inventoryItemService.getAllItems();
+            model.addAttribute("inventoryItems", inventoryList);
+        }
         return "inventory";
     }
 
@@ -66,6 +68,6 @@ public class InventoryItemController {
     public String deleteITem(@PathVariable Long id){
         inventoryItemService.deleteItem(id);
         return "redirect:/inventory";
-
     }
+
 }
