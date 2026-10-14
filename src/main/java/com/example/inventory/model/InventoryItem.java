@@ -104,4 +104,7 @@ public class InventoryItem {
         this.reorderLevel=reorderLevel;
     }
 
+    public boolean isLowStock() {
+        return quantity <= reorderLevel;
+    }
 }

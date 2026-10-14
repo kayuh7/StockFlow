@@ -22,7 +22,10 @@
         <tr th:each="item : ${inventoryItems}">
             <td th:text="${item.name}"></td>
             <td th:text="${item.category}"></td>
-            <td th:text="${item.quantity}"></td>
+            <td>
+                <span th:text="${item.quantity}"></span>
+                <span th:if="${item.lowStock}">⚠ REORDER</span>
+            </td>
             <td th:text="${item.cost}"></td>
             <td th:text="${item.reorderLevel}"></td>
             <td>
