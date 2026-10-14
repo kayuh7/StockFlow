@@ -2,8 +2,10 @@ package com.example.inventory.controller;
 
 import com.example.inventory.model.InventoryItem;
 import com.example.inventory.service.InventoryItemService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,9 +36,13 @@ public class InventoryItemController {
     }
 
     @PostMapping("/inventory/add")
-    public String saveItem(@ModelAttribute("inventoryItem") InventoryItem inventoryItem){
-        inventoryItemService.saveItem(inventoryItem);
-        return "redirect:/inventory";
+    public String saveItem(@Valid @ModelAttribute("inventoryItem") InventoryItem inventoryItem, BindingResult bindingResult){
+        if (bindingResult.hasErrors()){
+            return "add";
+        } else {
+            inventoryItemService.saveItem(inventoryItem);
+            return "redirect:/inventory";
+        }
     }
 
     @GetMapping("/inventory/edit/{id}")
@@ -47,9 +53,13 @@ public class InventoryItemController {
     }
 
     @PostMapping("/inventory/edit/{id}")
-    public String editItem(@PathVariable Long id, @ModelAttribute("inventoryItem") InventoryItem inventoryItem){
-        inventoryItemService.updateItem(id, inventoryItem);
-        return "redirect:/inventory";
+    public String editItem(@PathVariable Long id, @Valid @ModelAttribute("inventoryItem") InventoryItem inventoryItem, BindingResult bindingResult){
+        if (bindingResult.hasErrors()){
+            return "edit";
+        } else {
+            inventoryItemService.updateItem(id, inventoryItem);
+            return "redirect:/inventory";
+        }
     }
 
     @PostMapping("/inventory/delete/{id}")
