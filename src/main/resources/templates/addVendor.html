@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Vendor</title>
+</head>
+<body>
+    <h1>Add Vendor</h1>
+    <form method="post" th:action="@{/vendors/add}" th:object="${vendor}">
+        <span th:errors="*{vendorName}" th:if="${#fields.hasErrors('vendorName')}"></span>
+        <input type="text" th:field="*{vendorName}" placeholder="Vendor Name" aria-label="Vendor Name">
+        <input type="text" th:field="*{contactName}" placeholder="Contact Name" aria-label="Contact Name">
+        <input type="tel" th:field="*{phoneNumber}" placeholder="Phone Number" aria-label="Phone Number">
+        <span th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></span>
+        <input type="email" th:field="*{email}" placeholder="Email" aria-label="Email">
+        <input type="text" th:field="*{address}" placeholder="Address" aria-label="Address">
+        <button type="submit">Save Vendor</button>
+    </form>
+</body>
+</html>
