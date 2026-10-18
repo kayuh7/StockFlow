@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8">
+      <title>Create Purchase Order</title>
+</head>
+<body>
+    <h1>Create Purchase Order</h1>
+    <form method="post" th:action="@{/purchase-orders/add}" th:object="${purchaseOrder}">
+        <select th:field="*{vendor}">
+            <option value="">Select Vendor</option>
+            <option th:each="vendor : ${vendors}" th:value="${vendor.id}" th:text="${vendor.vendorName}"></option>
+        </select>
+        <input type="date" th:field="*{orderDate}" aria-label="Order Date">
+        <select th:field="*{status}">
+            <option value="Pending">Pending</option>
+            <option value="Ordered">Ordered</option>
+        </select>
+       <button type="submit">Create Purchase Order</button>
+    </form>
+    <a th:href="@{/purchase-orders}">Back to Purchase Orders</a>
+</body>
+</html>

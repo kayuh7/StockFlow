@@ -1,40 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Vendors</title>
+      <meta charset="UTF-8">
+      <title>Vendors</title>
 </head>
 <body>
-<h1>Vendors</h1>
-<a th:href="@{/vendors/add}">Add Vendor</a>
+    <h1>Vendors</h1>
+    <a th:href="@{/vendors/add}">Add Vendor</a>
 
-<form method="get" th:action="@{/vendors}">
-    <input type="search" name="searchTerm" placeholder="Search vendors" aria-label="Search vendors">
-    <button type="submit">Search</button>
-</form>
-<table>
-    <tr>
-        <th>Vendor Name</th>
-        <th>Contact Name</th>
-        <th>Phone Number</th>
-        <th>Email</th>
-        <th>Address</th>
-        <th>Actions</th>
-    </tr>
-    <tr th:each="vendor : ${vendors}">
-        <td th:text="${vendor.vendorName}"></td>
-        <td th:text="${vendor.contactName}"></td>
-        <td th:text="${vendor.phoneNumber}"></td>
-        <td th:text="${vendor.email}"></td>
-        <td th:text="${vendor.address}"></td>
-        <td>
-            <a th:href="@{/vendors/edit/{id}(id=${vendor.id})}">Edit</a>
-            <form method="post" th:action="@{/vendors/delete/{id}(id=${vendor.id})}">
-                <button type="submit">Delete</button>
-            </form>
-        </td>
-    </tr>
-</table>
+    <form method="get" th:action="@{/vendors}">
+        <input type="search" name="searchTerm" placeholder="Search vendors" aria-label="Search vendors">
+        <button type="submit">Search</button>
+    </form>
+    <table>
+        <tr>
+            <th>Vendor Name</th>
+            <th>Contact Name</th>
+            <th>Phone Number</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="vendor : ${vendors}">
+            <td th:text="${vendor.vendorName}"></td>
+            <td th:text="${vendor.contactName}"></td>
+            <td th:text="${vendor.phoneNumber}"></td>
+            <td th:text="${vendor.email}"></td>
+            <td th:text="${vendor.address}"></td>
+            <td>
+                <a th:href="@{/vendors/edit/{id}(id=${vendor.id})}">Edit</a>
+                <form method="post" th:action="@{/vendors/delete/{id}(id=${vendor.id})}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
 
 </body>
 </html>

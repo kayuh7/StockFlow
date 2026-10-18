@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Orders</title>
+</head>
+<body>
+    <h1>Purchase Orders</h1>
+    <a th:href="@{/purchase-orders/add}">Create Purchase Order</a>
+    <table>
+        <tr>
+            <th>PO Number</th>
+            <th>Vendor</th>
+            <th>Order Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="purchaseOrder : ${purchaseOrders}">
+            <td th:text="${purchaseOrder.id}"></td>
+            <td th:text="${purchaseOrder.vendor.vendorName}"></td>
+            <td th:text="${purchaseOrder.orderDate}"></td>
+            <td th:text="${purchaseOrder.status}"></td>
+            <td>
+                <a th:href="@{/purchase-orders/{id}(id=${purchaseOrder.id})}">View</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
