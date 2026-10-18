@@ -60,4 +60,8 @@ public class InventoryItemService {
     public List<InventoryItem> searchItems(String searchTerm) {
         return inventoryItemRepository.findByNameContainingIgnoreCase(searchTerm);
     }
+
+    public List<InventoryItem> getLowStockItems() {
+        return inventoryItemRepository.findAll().stream().filter(InventoryItem::isLowStock).toList();
+    }
 }

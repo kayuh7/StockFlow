@@ -25,18 +25,10 @@
         </tr>
 
         <tr th:each="item : ${inventoryItems}">
-            <td th:text="${item.name}">
-              Item
-            </td>
-            <td th:text="${item.category}">
-              Category
-            </td>
-            <td th:text="${item.quantity}">
-              0
-            </td>
-            <td th:text="${item.reorderLevel}">
-              0
-            </td>
+            <td th:text="${item.name}">Item</td>
+            <td th:text="${item.category}">Category</td>
+            <td th:text="${item.quantity}">0</td>
+            <td th:text="${item.reorderLevel}">0</td>
             <td>
                 $<span th:text="${item.cost}">0.00</span>
             </td>
@@ -56,8 +48,6 @@
 
     <br>
 
-    <a th:href="@{/inventory}">
-      Back to Inventory
-    </a>
+    <a th:href="@{/inventory}">Back to Inventory</a>
 </body>
 </html>

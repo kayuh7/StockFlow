@@ -18,11 +18,9 @@
         <strong>Status:</strong>
         <span th:text="${purchaseOrder.status}"></span>
     </p>
-
     <form method="post" th:action="@{/purchase-orders/{id}/receive(id=${purchaseOrder.id})}" th:if="${purchaseOrder.status != 'Received'}">
         <button type="submit">Receive Purchase Order</button>
     </form>
-
     <p th:if="${purchaseOrder.status == 'Received'}">
         This purchase order has been received.
     </p>

@@ -59,5 +59,9 @@ public class VendorService {
     public List<Vendor> searchVendors(String searchTerm) {
         return vendorRepository.findByVendorNameContainingIgnoreCase(searchTerm);
     }
+
+    public long getTotalVendorCount() {
+        return vendorRepository.count();
+    }
 }
 

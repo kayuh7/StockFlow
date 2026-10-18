@@ -59,4 +59,8 @@ public class PurchaseOrderService {
         purchaseOrder.setStatus("Received");
         savePurchaseOrder(purchaseOrder);
     }
+
+    public List<PurchaseOrder> getPendingPurchaseOrders() {
+        return purchaseOrderRepository.findByStatusIgnoreCase("Pending");
+    }
 }
