@@ -107,4 +107,8 @@ public class InventoryItem {
     public boolean isLowStock() {
         return quantity <= reorderLevel;
     }
+
+    public BigDecimal getInventoryValue() {
+        return cost.multiply(BigDecimal.valueOf(quantity));
+    }
 }

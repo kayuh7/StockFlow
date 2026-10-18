@@ -7,6 +7,8 @@
 <body>
     <h1>Inventory</h1>
     <a th:href="@{/inventory/add}">Add Item</a>
+    <a th:href="@{/vendors}">Vendors</a>
+    <a th:href="@{/reports/inventory}">Inventory Report</a>
     <form method="get" th:action="@{/inventory}">
         <input type="search" name="searchTerm" placeholder="Search inventory" aria-label="Search inventory">
         <button type="submit">Search</button>
