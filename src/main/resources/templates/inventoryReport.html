@@ -6,13 +6,12 @@
 </head>
 <body>
     <h1>Inventory Report</h1>
+    <a th:href="@{/inventory}">Back to Inventory</a>
     <p>
         <strong>Generated:</strong>
         <span th:text="${generatedAt}"></span>
     </p>
-
     <hr>
-
     <table>
         <tr>
             <th>Item</th>
@@ -23,7 +22,6 @@
             <th>Inventory Value</th>
             <th>Stock Status</th>
         </tr>
-
         <tr th:each="item : ${inventoryItems}">
             <td th:text="${item.name}">Item</td>
             <td th:text="${item.category}">Category</td>
@@ -41,13 +39,7 @@
             </td>
         </tr>
     </table>
-
     <hr>
-
     <h3>Total Inventory Value: $<span th:text="${totalInventoryValue}">0.00</span></h3>
-
-    <br>
-
-    <a th:href="@{/inventory}">Back to Inventory</a>
 </body>
 </html>

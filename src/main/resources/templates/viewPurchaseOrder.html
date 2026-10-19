@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
     <meta charset="UTF-8">
     <title>Purchase Order</title>
 </head>
 <body>
     <h1 th:text="'Purchase Order #' + ${purchaseOrder.id}">Purchase Order</h1>
+    <a th:href="@{/purchase-orders}">Back to Purchase Orders</a>
     <p>
         <strong>Vendor:</strong>
         <span th:text="${purchaseOrder.vendor.vendorName}"></span>
@@ -18,7 +18,7 @@
         <strong>Status:</strong>
         <span th:text="${purchaseOrder.status}"></span>
     </p>
-    <form method="post" th:action="@{/purchase-orders/{id}/receive(id=${purchaseOrder.id})}" th:if="${purchaseOrder.status != 'Received'}">
+    <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/purchase-orders/{id}/receive(id=${purchaseOrder.id})}" th:if="${purchaseOrder.status != 'Received'}">
         <button type="submit">Receive Purchase Order</button>
     </form>
     <p th:if="${purchaseOrder.status == 'Received'}">
@@ -42,7 +42,7 @@
             <td th:text="${item.unitCost}">0.00</td>
             <td th:text="${item.totalCost}">0.00</td>
             <td>
-                <form method="post" th:action="@{/purchase-orders/{purchaseOrderId}/items/{itemId}/delete(purchaseOrderId=${purchaseOrder.id}, itemId=${item.id})}" th:if="${purchaseOrder.status != 'Received'}">
+                <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/purchase-orders/{purchaseOrderId}/items/{itemId}/delete(purchaseOrderId=${purchaseOrder.id}, itemId=${item.id})}" th:if="${purchaseOrder.status != 'Received'}">
                     <button type="submit">Delete</button>
                 </form>
             </td>
@@ -55,7 +55,7 @@
 
     <hr>
 
-    <div th:if="${purchaseOrder.status != 'Received'}">
+    <div sec:authorize="hasRole('ADMIN')" th:if="${purchaseOrder.status != 'Received'}">
         <h2>Add Item to Purchase Order</h2>
         <form method="post" th:action="@{/purchase-orders/{id}/items/add(id=${purchaseOrder.id})}">
             <select name="inventoryItemId" required>
@@ -69,9 +69,5 @@
     </div>
 
     <br>
-
-    <a th:href="@{/purchase-orders}">
-        Back to Purchase Orders
-    </a>
 </body>
 </html>

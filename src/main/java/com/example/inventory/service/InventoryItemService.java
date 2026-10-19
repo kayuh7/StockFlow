@@ -1,7 +1,7 @@
 package com.example.inventory.service;
 
 import com.example.inventory.model.InventoryItem;
-import com.example.inventory.model.InventoryItemNotFoundException;
+import com.example.inventory.exception.InventoryItemNotFoundException;
 import com.example.inventory.repository.InventoryItemRepository;
 import org.springframework.stereotype.Service;
 

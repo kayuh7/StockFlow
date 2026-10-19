@@ -1,4 +1,4 @@
-package com.example.inventory.model;
+package com.example.inventory.exception;
 
 public class PurchaseOrderNotFoundException extends RuntimeException {
     public PurchaseOrderNotFoundException(String message) {

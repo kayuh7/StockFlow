@@ -3,7 +3,7 @@ package com.example.inventory.service;
 import com.example.inventory.model.InventoryItem;
 import com.example.inventory.model.PurchaseOrder;
 import com.example.inventory.model.PurchaseOrderItem;
-import com.example.inventory.model.PurchaseOrderNotFoundException;
+import com.example.inventory.exception.PurchaseOrderNotFoundException;
 import com.example.inventory.repository.PurchaseOrderRepository;
 import org.springframework.stereotype.Service;
 

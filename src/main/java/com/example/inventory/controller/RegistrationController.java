@@ -1,0 +1,54 @@
+package com.example.inventory.controller;
+
+import com.example.inventory.model.Role;
+import com.example.inventory.model.User;
+import com.example.inventory.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+public class RegistrationController {
+
+    private UserService userService;
+
+    public RegistrationController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/register")
+    public String showRegistrationForm(Model model) {
+        model.addAttribute("user", new User());
+        return "register";
+    }
+
+    @PostMapping("/register")
+    public String registerUser(
+            @Valid @ModelAttribute("user") User user,
+            BindingResult bindingResult,
+            Model model) {
+
+        if (bindingResult.hasErrors()) {
+            return "register";
+        }
+
+        if (userService.findByEmail(user.getEmail()).isPresent()) {
+            model.addAttribute("error", "Email already has an account");
+            return "register";
+        }
+
+        if (userService.findByUsername(user.getUsername()).isPresent()) {
+            model.addAttribute("error", "Username already exists");
+            return "register";
+        }
+
+        user.setRole(Role.EMPLOYEE);
+        userService.saveUser(user);
+
+        return "redirect:/login";
+    }
+}

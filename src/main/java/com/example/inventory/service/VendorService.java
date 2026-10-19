@@ -1,7 +1,7 @@
 package com.example.inventory.service;
 
 import com.example.inventory.model.Vendor;
-import com.example.inventory.model.VendorNotFoundException;
+import com.example.inventory.exception.VendorNotFoundException;
 import com.example.inventory.repository.VendorRepository;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package com.example.inventory.model;
+package com.example.inventory.exception;
 
 public class VendorNotFoundException extends RuntimeException {
     public VendorNotFoundException(String message) {
