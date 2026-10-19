@@ -3,43 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <title>Inventory Report</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Inventory Report</h1>
-    <a th:href="@{/inventory}">Back to Inventory</a>
-    <p>
-        <strong>Generated:</strong>
-        <span th:text="${generatedAt}"></span>
-    </p>
-    <hr>
-    <table>
-        <tr>
-            <th>Item</th>
-            <th>Category</th>
-            <th>Quantity</th>
-            <th>Reorder Level</th>
-            <th>Unit Cost</th>
-            <th>Inventory Value</th>
-            <th>Stock Status</th>
-        </tr>
-        <tr th:each="item : ${inventoryItems}">
-            <td th:text="${item.name}">Item</td>
-            <td th:text="${item.category}">Category</td>
-            <td th:text="${item.quantity}">0</td>
-            <td th:text="${item.reorderLevel}">0</td>
-            <td>
-                $<span th:text="${item.cost}">0.00</span>
-            </td>
-            <td>
-                $<span th:text="${item.inventoryValue}">0.00</span>
-            </td>
-            <td>
-                <span th:if="${item.lowStock}">Low Stock</span>
-                <span th:unless="${item.lowStock}">In Stock</span>
-            </td>
-        </tr>
-    </table>
-    <hr>
-    <h3>Total Inventory Value: $<span th:text="${totalInventoryValue}">0.00</span></h3>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Inventory Report</h1>
+                    <p>
+                        <strong>Generated:</strong>
+                        <span th:text="${generatedAt}"></span>
+                    </p>
+                    <p th:text="${reportSummary}"></p>
+                </div>
+            </div>
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Reorder Level</th>
+                        <th>Unit Cost</th>
+                        <th>Inventory Value</th>
+                        <th>Stock Status</th>
+                    </tr>
+                    <tr th:each="item : ${inventoryItems}">
+                        <td th:text="${item.name}">Item</td>
+                        <td th:text="${item.category}">Category</td>
+                        <td th:text="${item.quantity}">0</td>
+                        <td th:text="${item.reorderLevel}">0</td>
+                        <td>$<span th:text="${item.cost}">0.00</span></td>
+                        <td>$<span th:text="${item.inventoryValue}">0.00</span></td>
+                        <td>
+                            <span th:if="${item.lowStock}">Low Stock</span>
+                            <span th:unless="${item.lowStock}">In Stock</span>
+                        </td>
+                    </tr>
+                </table>
+                <h3>Total Inventory Value: $<span th:text="${totalInventoryValue}">0.00</span></h3>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

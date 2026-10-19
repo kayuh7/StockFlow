@@ -48,7 +48,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/register", "/login").permitAll()
+                        .requestMatchers("/register", "/login", "/css/**").permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -60,9 +60,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/inventory/add",
-                                "/inventory/*/edit",
+                                "/inventory/edit/*",
                                 "/vendors/add",
-                                "/vendors/*/edit",
+                                "/vendors/edit/*",
                                 "/purchase-orders/add"
                         ).hasRole("ADMIN")
 

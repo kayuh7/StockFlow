@@ -1,43 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
     <meta charset="UTF-8">
     <title>Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Inventory</h1>
-    <a th:href="@{/}">Back to Dashboard</a>
-    <a sec:authorize="hasRole('ADMIN')" th:href="@{/inventory/add}">Add Item</a>
-    <a th:href="@{/vendors}">Vendors</a>
-    <a th:href="@{/reports/inventory}">Inventory Report</a>
-    <form method="get" th:action="@{/inventory}">
-        <input type="search" name="searchTerm" placeholder="Search inventory" aria-label="Search inventory">
-        <button type="submit">Search</button>
-    </form>
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Quantity</th>
-            <th>Cost</th>
-            <th>Reorder Level</th>
-            <th>Actions</th>
-        </tr>
-        <tr th:each="item : ${inventoryItems}">
-            <td th:text="${item.name}"></td>
-            <td th:text="${item.category}"></td>
-            <td>
-                <span th:text="${item.quantity}"></span>
-                <span th:if="${item.lowStock}">⚠ REORDER</span>
-            </td>
-            <td th:text="${item.cost}"></td>
-            <td th:text="${item.reorderLevel}"></td>
-            <td>
-                <a sec:authorize="hasRole('ADMIN')" th:href="@{/inventory/edit/{id}(id=${item.id})}">Edit</a>
-                <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/inventory/delete/{id}(id=${item.id})}">
-                    <button type="submit">Delete</button>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Inventory</h1>
+                <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/inventory/add}">Add Item</a>
+            </div>
+            <div class="card">
+                <form class="search-form" method="get" th:action="@{/inventory}">
+                    <input type="search" name="searchTerm" placeholder="Search by item name" aria-label="Search inventory">
+                    <button class="button" type="submit">Search</button>
                 </form>
-            </td>
-        </tr>
-    </table>
+            </div>
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Cost</th>
+                        <th>Reorder Level</th>
+                        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+                    </tr>
+                    <tr th:each="item : ${inventoryItems}">
+                        <td th:text="${item.name}"></td>
+                        <td th:text="${item.category}"></td>
+                        <td>
+                            <span th:text="${item.quantity}"></span>
+                            <span th:if="${item.lowStock}">⚠ REORDER</span>
+                        </td>
+                        <td th:text="${item.cost}"></td>
+                        <td th:text="${item.reorderLevel}"></td>
+                        <td sec:authorize="hasRole('ADMIN')">
+                            <a class="button" th:href="@{/inventory/edit/{id}(id=${item.id})}">Edit</a>
+                            <form method="post" th:action="@{/inventory/delete/{id}(id=${item.id})}">
+                                <button class="button button-danger" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

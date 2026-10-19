@@ -1,23 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-      <meta charset="UTF-8">
-      <title>Create Purchase Order</title>
+    <meta charset="UTF-8">
+    <title>Create Purchase Order</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Create Purchase Order</h1>
-    <form method="post" th:action="@{/purchase-orders/add}" th:object="${purchaseOrder}">
-        <select th:field="*{vendor}">
-            <option value="">Select Vendor</option>
-            <option th:each="vendor : ${vendors}" th:value="${vendor.id}" th:text="${vendor.vendorName}"></option>
-        </select>
-        <input type="date" th:field="*{orderDate}" aria-label="Order Date">
-        <select th:field="*{status}">
-            <option value="Pending">Pending</option>
-            <option value="Ordered">Ordered</option>
-        </select>
-       <button type="submit">Create Purchase Order</button>
-    </form>
-    <a th:href="@{/purchase-orders}">Back to Purchase Orders</a>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content" sec:authorize="hasRole('ADMIN')">
+            <div class="page-header">
+                <h1>Create Purchase Order</h1>
+                <a class="button button-secondary" th:href="@{/purchase-orders}">Back to Purchase Orders</a>
+            </div>
+            <div class="card form-card">
+                <form method="post" th:action="@{/purchase-orders/add}" th:object="${purchaseOrder}">
+                    <div class="form-group">
+                        <select th:field="*{vendor}" aria-label="Vendor" required>
+                            <option value="">Select Vendor</option>
+                            <option th:each="vendor : ${vendors}" th:value="${vendor.id}" th:text="${vendor.vendorName}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" th:field="*{orderDate}" aria-label="Order Date" required>
+                    </div>
+                    <div class="form-group">
+                        <select th:field="*{status}" aria-label="Status" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Ordered">Ordered</option>
+                        </select>
+                    </div>
+                    <button class="button" type="submit">Create Purchase Order</button>
+                </form>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

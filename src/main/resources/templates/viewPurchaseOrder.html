@@ -1,73 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
     <meta charset="UTF-8">
     <title>Purchase Order</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1 th:text="'Purchase Order #' + ${purchaseOrder.id}">Purchase Order</h1>
-    <a th:href="@{/purchase-orders}">Back to Purchase Orders</a>
-    <p>
-        <strong>Vendor:</strong>
-        <span th:text="${purchaseOrder.vendor.vendorName}"></span>
-    </p>
-    <p>
-        <strong>Order Date:</strong>
-        <span th:text="${purchaseOrder.orderDate}"></span>
-    </p>
-    <p>
-        <strong>Status:</strong>
-        <span th:text="${purchaseOrder.status}"></span>
-    </p>
-    <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/purchase-orders/{id}/receive(id=${purchaseOrder.id})}" th:if="${purchaseOrder.status != 'Received'}">
-        <button type="submit">Receive Purchase Order</button>
-    </form>
-    <p th:if="${purchaseOrder.status == 'Received'}">
-        This purchase order has been received.
-    </p>
-
-    <hr>
-
-    <h2>Purchase Order Items</h2>
-    <table>
-        <tr>
-            <th>Item</th>
-            <th>Quantity</th>
-            <th>Unit Cost</th>
-            <th>Total</th>
-            <th>Actions</th>
-        </tr>
-        <tr th:each="item : ${purchaseOrder.items}">
-            <td th:text="${item.inventoryItem.name}">Item</td>
-            <td th:text="${item.quantity}">0</td>
-            <td th:text="${item.unitCost}">0.00</td>
-            <td th:text="${item.totalCost}">0.00</td>
-            <td>
-                <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/purchase-orders/{purchaseOrderId}/items/{itemId}/delete(purchaseOrderId=${purchaseOrder.id}, itemId=${item.id})}" th:if="${purchaseOrder.status != 'Received'}">
-                    <button type="submit">Delete</button>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <h1 th:text="'Purchase Order #' + ${purchaseOrder.id}">Purchase Order</h1>
+                <a class="button button-secondary" th:href="@{/purchase-orders}">Back to Purchase Orders</a>
+            </div>
+            <div class="card">
+                <p><strong>Vendor:</strong> <span th:text="${purchaseOrder.vendor.vendorName}"></span></p>
+                <p><strong>Order Date:</strong> <span th:text="${purchaseOrder.orderDate}"></span></p>
+                <p><strong>Status:</strong> <span th:text="${purchaseOrder.status}"></span></p>
+                <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/purchase-orders/{id}/receive(id=${purchaseOrder.id})}" th:if="${purchaseOrder.status != 'Received'}">
+                    <button class="button" type="submit">Receive Purchase Order</button>
                 </form>
-            </td>
-        </tr>
-    </table>
-    <h3>
-        Purchase Order Total:
-        $<span th:text="${purchaseOrder.totalCost}">0.00</span>
-    </h3>
-
-    <hr>
-
-    <div sec:authorize="hasRole('ADMIN')" th:if="${purchaseOrder.status != 'Received'}">
-        <h2>Add Item to Purchase Order</h2>
-        <form method="post" th:action="@{/purchase-orders/{id}/items/add(id=${purchaseOrder.id})}">
-            <select name="inventoryItemId" required>
-                <option value="">Select Inventory Item</option>
-                <option th:each="inventoryItem : ${inventoryItems}" th:value="${inventoryItem.id}" th:text="${inventoryItem.name}"></option>
-            </select>
-            <input type="number" name="quantity" min="1" placeholder="Quantity" aria-label="Quantity" required>
-            <input type="number" name="unitCost" min="0.01" step="0.01" placeholder="Unit Cost" aria-label="Unit Cost" required>
-            <button type="submit">Add Item</button>
-        </form>
+                <p th:if="${purchaseOrder.status == 'Received'}">This purchase order has been received.</p>
+            </div>
+            <div class="card">
+                <h2>Purchase Order Items</h2>
+                <table>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Cost</th>
+                        <th>Total</th>
+                        <th sec:authorize="hasRole('ADMIN')" th:if="${purchaseOrder.status != 'Received'}">Actions</th>
+                    </tr>
+                    <tr th:each="item : ${purchaseOrder.items}">
+                        <td th:text="${item.inventoryItem.name}">Item</td>
+                        <td th:text="${item.quantity}">0</td>
+                        <td th:text="${item.unitCost}">0.00</td>
+                        <td th:text="${item.totalCost}">0.00</td>
+                        <td sec:authorize="hasRole('ADMIN')" th:if="${purchaseOrder.status != 'Received'}">
+                            <form method="post" th:action="@{/purchase-orders/{purchaseOrderId}/items/{itemId}/delete(purchaseOrderId=${purchaseOrder.id}, itemId=${item.id})}">
+                                <button class="button button-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+                <h3>Purchase Order Total: $<span th:text="${purchaseOrder.totalCost}">0.00</span></h3>
+            </div>
+            <div class="card" sec:authorize="hasRole('ADMIN')" th:if="${purchaseOrder.status != 'Received'}">
+                <h2>Add Item to Purchase Order</h2>
+                <form method="post" th:action="@{/purchase-orders/{id}/items/add(id=${purchaseOrder.id})}">
+                    <div class="po-item-form">
+                        <select name="inventoryItemId" aria-label="Inventory Item" required>
+                            <option value="">Select Inventory Item</option>
+                            <option th:each="inventoryItem : ${inventoryItems}" th:value="${inventoryItem.id}" th:text="${inventoryItem.name}"></option>
+                        </select>
+                        <input type="number" name="quantity" min="1" placeholder="Quantity" aria-label="Quantity" required>
+                        <input type="number" name="unitCost" min="0.01" step="0.01" placeholder="Unit Cost" aria-label="Unit Cost" required>
+                        <button class="button" type="submit">Add Item</button>
+                    </div>
+                </form>
+            </div>
+        </main>
     </div>
-
-    <br>
 </body>
 </html>

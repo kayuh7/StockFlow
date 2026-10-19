@@ -1,39 +1,66 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
     <meta charset="UTF-8">
     <title>Vendors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Vendors</h1>
-    <a sec:authorize="hasRole('ADMIN')" th:href="@{/vendors/add}">Add Vendor</a>
-    <a th:href="@{/}">Back to Dashboard</a>
-    <form method="get" th:action="@{/vendors}">
-        <input type="search" name="searchTerm" placeholder="Search vendors" aria-label="Search vendors">
-        <button type="submit">Search</button>
-    </form>
-    <table>
-        <tr>
-            <th>Vendor Name</th>
-            <th>Contact Name</th>
-            <th>Phone Number</th>
-            <th>Email</th>
-            <th>Address</th>
-            <th>Actions</th>
-        </tr>
-        <tr th:each="vendor : ${vendors}">
-            <td th:text="${vendor.vendorName}"></td>
-            <td th:text="${vendor.contactName}"></td>
-            <td th:text="${vendor.phoneNumber}"></td>
-            <td th:text="${vendor.email}"></td>
-            <td th:text="${vendor.address}"></td>
-            <td>
-                <a sec:authorize="hasRole('ADMIN')" th:href="@{/vendors/edit/{id}(id=${vendor.id})}">Edit</a>
-                <form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/vendors/delete/{id}(id=${vendor.id})}">
-                    <button type="submit">Delete</button>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Vendors</h1>
+                <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/vendors/add}">Add Vendor</a>
+            </div>
+            <div class="card">
+                <form class="search-form" method="get" th:action="@{/vendors}">
+                    <input type="search" name="searchTerm" placeholder="Search vendors" aria-label="Search vendors">
+                    <button class="button" type="submit">Search</button>
                 </form>
-            </td>
-        </tr>
-    </table>
-
+            </div>
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>Vendor Name</th>
+                        <th>Contact Name</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+                    </tr>
+                    <tr th:each="vendor : ${vendors}">
+                        <td th:text="${vendor.vendorName}"></td>
+                        <td th:text="${vendor.contactName}"></td>
+                        <td th:text="${vendor.phoneNumber}"></td>
+                        <td th:text="${vendor.email}"></td>
+                        <td th:text="${vendor.address}"></td>
+                        <td sec:authorize="hasRole('ADMIN')">
+                            <a class="button" th:href="@{/vendors/edit/{id}(id=${vendor.id})}">Edit</a>
+                            <form method="post" th:action="@{/vendors/delete/{id}(id=${vendor.id})}">
+                                <button class="button button-danger" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

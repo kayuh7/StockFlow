@@ -1,21 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-      <meta charset="UTF-8">
-      <title>Edit Vendor</title>
+    <meta charset="UTF-8">
+    <title>Edit Vendor</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Edit Vendor</h1>
-    <form method="post" th:action="@{/vendors/edit/{id}(id=${vendor.id})}" th:object="${vendor}">
-        <span th:errors="*{vendorName}" th:if="${#fields.hasErrors('vendorName')}"></span>
-        <input type="text" th:field="*{vendorName}" aria-label="Vendor Name">
-        <input type="text" th:field="*{contactName}" aria-label="Contact Name">
-        <input type="tel" th:field="*{phoneNumber}" aria-label="Phone Number">
-        <span th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></span>
-        <input type="email" th:field="*{email}" aria-label="Email">
-        <input type="text" th:field="*{address}" aria-label="Address">
-        <button type="submit">Save Vendor</button>
-    </form>
-    <a th:href="@{/vendors}">Back to Vendors</a>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content" sec:authorize="hasRole('ADMIN')">
+            <div class="page-header">
+                <h1>Edit Vendor</h1>
+                <a class="button button-secondary" th:href="@{/vendors}">Back to Vendors</a>
+            </div>
+            <div class="card form-card">
+                <form method="post" th:action="@{/vendors/edit/{id}(id=${vendor.id})}" th:object="${vendor}">
+                    <div class="form-group">
+                        <span class="error" th:errors="*{vendorName}" th:if="${#fields.hasErrors('vendorName')}"></span>
+                        <input type="text" th:field="*{vendorName}" placeholder="Vendor Name" aria-label="Vendor Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" th:field="*{contactName}" placeholder="Contact Name" aria-label="Contact Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" th:field="*{phoneNumber}" placeholder="Phone Number" aria-label="Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <span class="error" th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></span>
+                        <input type="email" th:field="*{email}" placeholder="Email" aria-label="Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" th:field="*{address}" placeholder="Address" aria-label="Address">
+                    </div>
+                    <button class="button" type="submit">Save Vendor</button>
+                </form>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

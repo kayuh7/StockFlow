@@ -1,27 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Edit Item</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Edit Item</h1>
-    <form method="post"
-        th:action="@{/inventory/edit/{id}(id=${inventoryItem.id})}"
-        th:object="${inventoryItem}">
-        <span th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></span>
-        <input type="text" th:field="*{name}" aria-label="Item Name"/>
-        <span th:errors="*{quantity}" th:if="${#fields.hasErrors('quantity')}"></span>
-        <input type="number" th:field="*{quantity}"  aria-label="Item Quantity"/>
-        <span th:errors="*{cost}" th:if="${#fields.hasErrors('cost')}"></span>
-        <input type="number" step="0.01" th:field="*{cost}" aria-label="Item Cost"/>
-        <span th:errors="*{category}" th:if="${#fields.hasErrors('category')}"></span>
-        <input type="text" th:field="*{category}" aria-label="Item Category"/>
-        <input type="text" th:field="*{description}" aria-label="Item Description"/>
-        <span th:errors="*{reorderLevel}" th:if="${#fields.hasErrors('reorderLevel')}"></span>
-        <input type="number" th:field="*{reorderLevel}" aria-label="Item Reorder Level"/>
-        <button type="submit">Save Item</button>
-    </form>
-    <a th:href="@{/inventory}">Back to Inventory</a>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content" sec:authorize="hasRole('ADMIN')">
+            <div class="page-header">
+                <h1>Edit Item</h1>
+                <a class="button button-secondary" th:href="@{/inventory}">Back to Inventory</a>
+            </div>
+            <div class="card form-card">
+                <form method="post" th:action="@{/inventory/edit/{id}(id=${inventoryItem.id})}" th:object="${inventoryItem}">
+                    <div class="form-group">
+                        <span class="error" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></span>
+                        <input type="text" th:field="*{name}" placeholder="Item Name" aria-label="Item Name">
+                    </div>
+                    <div class="form-group">
+                        <span class="error" th:errors="*{quantity}" th:if="${#fields.hasErrors('quantity')}"></span>
+                        <input type="number" th:field="*{quantity}" placeholder="Item Quantity" aria-label="Item Quantity">
+                    </div>
+                    <div class="form-group">
+                        <span class="error" th:errors="*{cost}" th:if="${#fields.hasErrors('cost')}"></span>
+                        <input type="number" step="0.01" th:field="*{cost}" placeholder="Item Cost" aria-label="Item Cost">
+                    </div>
+                    <div class="form-group">
+                        <span class="error" th:errors="*{category}" th:if="${#fields.hasErrors('category')}"></span>
+                        <input type="text" th:field="*{category}" placeholder="Item Category" aria-label="Item Category">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" th:field="*{description}" placeholder="Item Description" aria-label="Item Description">
+                    </div>
+                    <div class="form-group">
+                        <span class="error" th:errors="*{reorderLevel}" th:if="${#fields.hasErrors('reorderLevel')}"></span>
+                        <input type="number" th:field="*{reorderLevel}" placeholder="Item Reorder Level" aria-label="Item Reorder Level">
+                    </div>
+                    <button class="button" type="submit">Save Item</button>
+                </form>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

@@ -3,69 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <title>Inventory Management Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Inventory Management Dashboard</h1>
-    <form method="post" th:action="@{/logout}">
-        <button type="submit">Logout</button>
-    </form>
-    <hr>
-
-    <h2>Low Stock Items</h2>
-    <p th:if="${lowStockItems.isEmpty()}">
-        No low stock items.
-    </p>
-    <table th:unless="${lowStockItems.isEmpty()}">
-        <tr>
-            <th>Item</th>
-            <th>Current Quantity</th>
-            <th>Reorder Level</th>
-        </tr>
-        <tr th:each="item : ${lowStockItems}">
-            <td th:text="${item.name}">Item</td>
-            <td th:text="${item.quantity}">0</td>
-            <td th:text="${item.reorderLevel}">0</td>
-        </tr>
-    </table>
-
-    <hr>
-
-    <h2>Pending Purchase Orders</h2>
-    <p th:if="${pendingPurchaseOrders.isEmpty()}">
-        No pending purchase orders.
-    </p>
-
-    <table th:unless="${pendingPurchaseOrders.isEmpty()}">
-        <tr>
-            <th>PO Number</th>
-            <th>Vendor</th>
-            <th>Order Date</th>
-            <th>Action</th>
-        </tr>
-        <tr th:each="purchaseOrder : ${pendingPurchaseOrders}">
-            <td th:text="${purchaseOrder.id}">PO</td>
-            <td th:text="${purchaseOrder.vendor.vendorName}">Vendor</td>
-            <td th:text="${purchaseOrder.orderDate}">Date</td>
-            <td>
-                <a th:href="@{/purchase-orders/{id}(id=${purchaseOrder.id})}">View</a>
-            </td>
-        </tr>
-    </table>
-
-    <hr>
-
-    <h2>Navigation</h2>
-    <p>
-        <a th:href="@{/inventory}">Inventory</a>
-    </p>
-    <p>
-        <a th:href="@{/vendors}">Vendors</a>
-    </p>
-    <p>
-        <a th:href="@{/purchase-orders}">Purchase Orders</a>
-    </p>
-    <p>
-        <a th:href="@{/reports/inventory}">Inventory Report</a>
-    </p>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+            <nav>
+                <a th:href="@{/}">Dashboard</a>
+                <a th:href="@{/inventory}">Inventory</a>
+                <a th:href="@{/vendors}">Vendors</a>
+                <a th:href="@{/purchase-orders}">Purchase Orders</a>
+                <a th:href="@{/reports/inventory}">Inventory Report</a>
+            </nav>
+            <form class="logout-form" method="post" th:action="@{/logout}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Inventory and purchasing overview</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Low Stock Items</h2>
+                <p th:if="${lowStockItems.isEmpty()}">No low stock items.</p>
+                <table th:unless="${lowStockItems.isEmpty()}">
+                    <tr>
+                        <th>Item</th>
+                        <th>Current Quantity</th>
+                        <th>Reorder Level</th>
+                    </tr>
+                    <tr th:each="item : ${lowStockItems}">
+                        <td th:text="${item.name}">Item</td>
+                        <td th:text="${item.quantity}">0</td>
+                        <td th:text="${item.reorderLevel}">0</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="card">
+                <h2>Pending Purchase Orders</h2>
+                <p th:if="${pendingPurchaseOrders.isEmpty()}">No pending purchase orders.</p>
+                <table th:unless="${pendingPurchaseOrders.isEmpty()}">
+                    <tr>
+                        <th>PO Number</th>
+                        <th>Vendor</th>
+                        <th>Order Date</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr th:each="purchaseOrder : ${pendingPurchaseOrders}">
+                        <td th:text="${purchaseOrder.id}">PO</td>
+                        <td th:text="${purchaseOrder.vendor.vendorName}">Vendor</td>
+                        <td th:text="${purchaseOrder.orderDate}">Date</td>
+                        <td>
+                            <a class="button" th:href="@{/purchase-orders/{id}(id=${purchaseOrder.id})}">View</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
