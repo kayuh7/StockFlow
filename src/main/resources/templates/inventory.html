@@ -28,10 +28,9 @@
                 <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/inventory/add}">Add Item</a>
             </div>
             <div class="card">
-                <form class="search-form" method="get" th:action="@{/inventory}">
-                    <input type="search" name="searchTerm" placeholder="Search by item name" aria-label="Search inventory">
-                    <button class="button" type="submit">Search</button>
-                </form>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search inventory">
+                </div>
             </div>
             <div class="card">
                 <table>
@@ -43,7 +42,7 @@
                         <th>Reorder Level</th>
                         <th sec:authorize="hasRole('ADMIN')">Actions</th>
                     </tr>
-                    <tr th:each="item : ${inventoryItems}">
+                    <tr th:each="item : ${inventoryItems}" class="inventory-row">
                         <td th:text="${item.name}"></td>
                         <td th:text="${item.category}"></td>
                         <td>
@@ -65,5 +64,23 @@
             </div>
         </main>
     </div>
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const inventoryRows = document.querySelectorAll(".inventory-row");
+
+        searchInput.addEventListener("input", function () {
+            const searchTerm = searchInput.value.toLowerCase();
+
+            inventoryRows.forEach(function (row) {
+                const rowText = row.textContent.toLowerCase();
+
+                if (rowText.includes(searchTerm)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    </script>
 </body>
 </html>

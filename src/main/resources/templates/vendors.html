@@ -28,10 +28,9 @@
                 <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/vendors/add}">Add Vendor</a>
             </div>
             <div class="card">
-                <form class="search-form" method="get" th:action="@{/vendors}">
-                    <input type="search" name="searchTerm" placeholder="Search vendors" aria-label="Search vendors">
-                    <button class="button" type="submit">Search</button>
-                </form>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search Vendors">
+                </div>
             </div>
             <div class="card">
                 <table>
@@ -43,7 +42,7 @@
                         <th>Address</th>
                         <th sec:authorize="hasRole('ADMIN')">Actions</th>
                     </tr>
-                    <tr th:each="vendor : ${vendors}">
+                    <tr th:each="vendor : ${vendors}" class="vendor-row">
                         <td th:text="${vendor.vendorName}"></td>
                         <td th:text="${vendor.contactName}"></td>
                         <td th:text="${vendor.phoneNumber}"></td>
@@ -62,5 +61,23 @@
             </div>
         </main>
     </div>
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const vendorRows = document.querySelectorAll(".vendor-row");
+
+        searchInput.addEventListener("input", function () {
+            const searchTerm = searchInput.value.toLowerCase();
+
+            vendorRows.forEach(function (row) {
+                const rowText = row.textContent.toLowerCase();
+
+                if (rowText.includes(searchTerm)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    </script>
 </body>
 </html>
