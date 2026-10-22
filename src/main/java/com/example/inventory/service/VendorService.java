@@ -2,6 +2,7 @@ package com.example.inventory.service;
 
 import com.example.inventory.model.Vendor;
 import com.example.inventory.exception.VendorNotFoundException;
+import com.example.inventory.repository.PurchaseOrderRepository;
 import com.example.inventory.repository.VendorRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,8 +13,11 @@ import java.util.Optional;
 public class VendorService {
     private VendorRepository vendorRepository;
 
-    public VendorService(VendorRepository vendorRepository){
+    private PurchaseOrderRepository purchaseOrderRepository;
+
+    public VendorService(VendorRepository vendorRepository, PurchaseOrderRepository purchaseOrderRepository){
         this.vendorRepository = vendorRepository;
+        this.purchaseOrderRepository = purchaseOrderRepository;
     }
 
     public List<Vendor> getAllVendors(){
@@ -33,9 +37,13 @@ public class VendorService {
         return vendorRepository.save(vendor);
     }
 
-    public void deleteVendor(Long id){
+    public boolean deleteVendor(Long id) {
         if (vendorRepository.findById(id).isPresent()) {
+            if (purchaseOrderRepository.existsByVendorId(id)) {
+                return false;
+            }
             vendorRepository.deleteById(id);
+            return true;
         } else {
             throw new VendorNotFoundException("Vendor not found");
         }

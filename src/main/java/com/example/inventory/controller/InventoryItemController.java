@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -65,8 +66,14 @@ public class InventoryItemController {
     }
 
     @PostMapping("/inventory/delete/{id}")
-    public String deleteITem(@PathVariable Long id){
-        inventoryItemService.deleteItem(id);
+    public String deleteItem(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        boolean deleted = inventoryItemService.deleteItem(id);
+        if (!deleted) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Inventory item cannot be deleted because it is associated with an existing purchase order."
+            );
+        }
         return "redirect:/inventory";
     }
 

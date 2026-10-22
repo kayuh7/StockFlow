@@ -3,6 +3,7 @@ package com.example.inventory.service;
 import com.example.inventory.model.InventoryItem;
 import com.example.inventory.exception.InventoryItemNotFoundException;
 import com.example.inventory.repository.InventoryItemRepository;
+import com.example.inventory.repository.PurchaseOrderItemRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,8 +13,11 @@ import java.util.Optional;
 public class InventoryItemService {
     private InventoryItemRepository inventoryItemRepository;
 
-    public InventoryItemService(InventoryItemRepository inventoryItemRepository){
+    private PurchaseOrderItemRepository purchaseOrderItemRepository;
+
+    public InventoryItemService(InventoryItemRepository inventoryItemRepository, PurchaseOrderItemRepository purchaseOrderItemRepository){
         this.inventoryItemRepository = inventoryItemRepository;
+        this.purchaseOrderItemRepository = purchaseOrderItemRepository;
     }
 
     public List<InventoryItem> getAllItems(){
@@ -33,9 +37,13 @@ public class InventoryItemService {
         return inventoryItemRepository.save(item);
     }
 
-    public void deleteItem(Long id){
+    public boolean deleteItem(Long id) {
         if (inventoryItemRepository.findById(id).isPresent()) {
+            if (purchaseOrderItemRepository.existsByInventoryItemId(id)) {
+                return false;
+            }
             inventoryItemRepository.deleteById(id);
+            return true;
         } else {
             throw new InventoryItemNotFoundException("Item not found");
         }

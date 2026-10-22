@@ -160,6 +160,14 @@ textarea {
     font-size: 14px;
 }
 
+.error-message {
+    background-color: #f8d7da;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid;
+    border-radius: 5px;
+}
+
 td form {
     display: inline-block;
     margin-left: 6px;

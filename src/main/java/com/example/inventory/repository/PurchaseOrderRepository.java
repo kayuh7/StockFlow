@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Long> {
     List<PurchaseOrder> findByStatusIgnoreCase(String status);
+
+    boolean existsByVendorId(Long vendorId);
 }

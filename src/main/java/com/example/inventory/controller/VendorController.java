@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -64,8 +65,14 @@ public class VendorController {
     }
 
     @PostMapping("/vendors/delete/{id}")
-    public String deleteVendor(@PathVariable Long id) {
-        vendorService.deleteVendor(id);
+    public String deleteVendor(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        boolean deleted = vendorService.deleteVendor(id);
+        if (!deleted) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Vendor cannot be deleted because it is associated with an existing purchase order."
+            );
+        }
         return "redirect:/vendors";
     }
 }
