@@ -12,7 +12,7 @@ public class Vendor {
     @GeneratedValue
     private Long id;
 
-    @NotBlank
+    @NotBlank(message = "Vendor name is required")
     private String vendorName;
 
     private String contactName;

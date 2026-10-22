@@ -16,24 +16,24 @@ public class InventoryItem {
     @GeneratedValue
     private Long id;
 
-    @NotBlank
+    @NotBlank(message="Item name is required")
     private String name;
 
-    @NotNull
-    @PositiveOrZero
+    @NotNull(message="Quantity is required")
+    @PositiveOrZero(message="Quantity cannot be negative")
     private Integer quantity;
 
-    @NotNull
-    @PositiveOrZero
+    @NotNull(message="Cost is required")
+    @PositiveOrZero(message="Cost cannot be negative")
     private BigDecimal cost;
 
-    @NotBlank
+    @NotBlank(message="Category is required")
     private String category;
 
     private String description;
 
-    @NotNull
-    @PositiveOrZero
+    @NotNull(message="Reorder level is required")
+    @PositiveOrZero(message="Reorder level cannot be negative")
     private Integer reorderLevel;
 
     public InventoryItem(){

@@ -55,8 +55,9 @@ public class VendorController {
 
     @PostMapping("/vendors/edit/{id}")
     public String editVendor(@PathVariable Long id, @Valid @ModelAttribute("vendor") Vendor vendor, BindingResult bindingResult){
+        vendor.setId(id);
         if (bindingResult.hasErrors()) {
-            return "edit-vendor";
+            return "editVendor";
         }
         vendorService.updateVendor(id, vendor);
         return "redirect:/vendors";

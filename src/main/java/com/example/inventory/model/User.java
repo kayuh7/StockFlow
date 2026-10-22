@@ -21,16 +21,16 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
+    @NotBlank(message="Username is required")
     @Column(unique = true)
     private String username;
 
-    @NotBlank
+    @NotBlank(message="Email is required")
     @Email
     @Column(unique = true)
     private String email;
 
-    @NotBlank
+    @NotBlank(message="Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
     @Pattern(
             regexp = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).+$",
