@@ -16,11 +16,12 @@ The application allows authorized users to view inventory information, search re
 - Thymeleaf
 - HTML
 - CSS
-- PostgreSQL
 - Maven
 - JUnit
 - Git / GitLab
-- Docker
+- Google Cloud Build
+- Google Cloud Run
+- Neon PostgreSQL
 
 ## Application Architecture
 
@@ -116,9 +117,8 @@ Database usernames, passwords, and connection credentials should never be commit
 ### Prerequisites
 
 - Java 21
-- Maven
 - Git
-- IntelliJ IDEA or another Java IDE
+- IntelliJ IDEA or another Java-compatible IDE
 - Access to the PostgreSQL database
 
 ### Setup
@@ -172,18 +172,6 @@ Changes should be made within the appropriate application layer.
 6. Update the service and controller layers if additional business logic is required.
 7. Test the change before committing it.
 
-### Adding Database Queries
-
-Custom database queries should be added to the appropriate repository.
-
-Repository methods should normally be accessed through the service layer.
-
-### Updating Business Logic
-
-Business logic should be placed in the appropriate service or model class.
-
-For example, receiving a purchase order is handled through the purchase order service. When a purchase order is received, inventory quantities are updated and the purchase order status changes to `Received`.
-
 ### Updating Web Pages
 
 Thymeleaf templates are located in:
@@ -215,42 +203,6 @@ When adding a route, determine whether it should be:
 Modification operations should remain restricted to ADMIN users when appropriate.
 
 CSRF protection should remain enabled.
-
-## Object-Oriented Design
-
-The application demonstrates encapsulation, inheritance, and polymorphism.
-
-### Encapsulation
-
-Class fields are private and accessed through public methods.
-
-### Inheritance
-
-`InventoryReport` extends the abstract `Report` class.
-
-```java
-public class InventoryReport extends Report
-```
-
-### Polymorphism
-
-An `InventoryReport` can be referenced using the parent `Report` type:
-
-```java
-Report report = new InventoryReport(inventoryItems);
-```
-
-The overridden `generateSummary()` method can then be called through the parent type.
-
-## Database Relationships
-
-The purchasing system contains the following relationships:
-
-- One Vendor can be associated with multiple PurchaseOrders.
-- One PurchaseOrder can contain multiple PurchaseOrderItems.
-- One InventoryItem can be associated with multiple PurchaseOrderItems.
-
-`PurchaseOrderItem` connects an inventory item to a purchase order and stores the quantity and unit cost for that order line.
 
 ## Inventory Report
 
@@ -297,19 +249,29 @@ Changes should be tested before being committed.
 
 ## Deployment
 
-The application is designed to be containerized using Docker and deployed as a web application.
+The application is hosted using Google Cloud Run. Google Cloud Build builds the application using the `cloudbuild.yaml` configuration file located in the project root.
 
-Production database credentials should be supplied through environment variables or another secure secret-management method and should never be stored directly in the source code.
+The deployment process uses the following services:
+
+- GitLab - stores the source code and version history
+- Google Cloud Build - builds the application after changes are pushed to `working_branch`
+- Google Artifact Registry - stores the generated application image
+- Google Cloud Run - hosts the deployed web application
+- Neon PostgreSQL - hosts the production PostgreSQL database
+
+Database credentials are supplied to the Cloud Run service using the `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Credentials should never be stored directly in the source code.
 
 When deploying an updated version:
 
-1. Test the application locally.
+1. Make and test the changes locally.
 2. Run the automated tests.
-3. Build the application.
-4. Build the Docker container.
-5. Configure the required environment variables.
-6. Deploy the new application version.
-7. Verify application functionality after deployment.
+3. Commit the changes to `working_branch`.
+4. Push `working_branch` to GitLab.
+5. Verify that the Cloud Build trigger completes successfully.
+6. Verify that a new Cloud Run revision is deployed.
+7. Open the hosted application and verify the updated functionality.
+
+If deployment fails, review the Cloud Build logs for the failed build step before attempting another deployment.
 
 ## Maintenance Checklist
 
